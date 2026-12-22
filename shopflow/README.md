@@ -29,7 +29,7 @@ psql postgresql://student:student@localhost:5433/shopflow
 
 **Остановить:** `docker compose stop`. **Пересоздать базу с нуля:** `docker compose down -v && docker compose up -d`.
 
-Объёмы данных меняются в начале `init/02_data.sql` (`\set n_orders ...`). После изменения пересоздай базу.
+Объёмы данных меняются в начале `init/02_data.sql` (`\set n_orders ...`). После изменения пересоздается база.
 
 ## Схема (`shop`)
 
@@ -51,10 +51,8 @@ psql postgresql://student:student@localhost:5433/shopflow
 
 Связи: `orders.customer_id → customers`, `order_items.order_id → orders`, `order_items.product_id → products`, `payments.order_id → orders`, `shipments.order_id → orders`, `events.customer_id → customers`, `products.category_id → categories`, `products.seller_id → sellers`.
 
-Внешних ключей и индексов (кроме первичных ключей) специально нет, как в сырых выгрузках. Индексы ты добавишь сам, когда дойдём до `EXPLAIN`.
 
 ## Как работать с задачами
 
 - Задачи лежат в `tasks/day-XX.md`.
-- Решения сохраняй в `solutions/day-XX/task-N.sql` и коммить в GitHub.
-- Застрял — спроси подсказку, а не готовое решение.
+- Решения содержатся в `solutions/day-XX/task-N.sql`
