@@ -1,0 +1,18 @@
+services:
+  shopflow-db:
+    image: postgres:17
+    container_name: shopflow-db
+    environment:
+      POSTGRES_DB: shopflow
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: student
+    ports:
+      - "5433:5432"          # 5433, чтобы не конфликтовать с другим Postgres на 5432
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro   # скрипты выполняются один раз, при первом запуске
+      - shopflow-data:/var/lib/postgresql/data
+    shm_size: 1g
+    restart: unless-stopped
+
+volumes:
+  shopflow-data:
