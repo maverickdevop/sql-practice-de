@@ -1,3 +1,5 @@
+-- Подготовь, пожалуйста, сводку: сколько строк в каждой таблице схемы shop.
+-- Нужна одна таблица: table_name | row_count, от самой большой к самой маленькой.
 select 'categories' as table_name, count(*) as row_count from categories
 union all
 select 'countries' as table_name, count(*) as row_count from countries
@@ -24,3 +26,10 @@ select 'sellers' as table_name, count(*) as row_count from sellers
 union all
 select 'shipments' as table_name, count(*) as row_count from shipments
 order by row_count desc
+
+-- Сколько покупателей в каждой стране?
+select countries.country_name, count(*) as customers
+from customers
+inner join countries on customers.country_code = countries.country_code
+group by countries.country_name
+order by customers desc;
