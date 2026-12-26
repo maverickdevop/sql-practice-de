@@ -27,9 +27,11 @@ union all
 select 'shipments' as table_name, count(*) as row_count from shipments
 order by row_count desc
 
--- Сколько покупателей в каждой стране?
-select countries.country_name, count(*) as customers
+-- Сколько покупателей в каждой стране, и какой процент от всех они составляют?
+select countries.country_name,
+       count(*) as customers,
+       sum(count(*)) over () as total
 from customers
 inner join countries on customers.country_code = countries.country_code
 group by countries.country_name
-order by customers desc;
+order by customers desc
